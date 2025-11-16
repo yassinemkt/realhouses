@@ -1,0 +1,19 @@
+{
+  "name": "realhouses-luxury-realestate",
+  "version": "1.0.0",
+  "description": "Luxury real estate website with admin panel and property management system",
+  "main": "index.html",
+  "scripts": {
+    "start": "http-server -p 8080",
+    "dev": "http-server -p 8080 -c-1"
+  },
+  "keywords": [
+    "real-estate",
+    "luxury",
+    "properties",
+    "netherlands"
+  ],
+  "author": "RealHouses",
+  "license": "MIT",
+  "dependencies": {}
+}

@@ -1,0 +1,662 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>RealHouses Admin | Beheer</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    .login-container {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: linear-gradient(135deg, #0a0a0a 0%, #1a1a1a 100%);
+      position: relative;
+    }
+
+    .login-box {
+      background: rgba(14, 14, 14, 0.95);
+      border: 1px solid rgba(212, 175, 55, 0.3);
+      border-radius: 16px;
+      padding: 40px;
+      width: 90%;
+      max-width: 400px;
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
+      animation: slideUp 0.6s ease-out;
+    }
+
+    @keyframes slideUp {
+      from { opacity: 0; transform: translateY(30px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .login-box h1 {
+      text-align: center;
+      color: var(--gold);
+      margin-bottom: 30px;
+      font-size: 28px;
+    }
+
+    .form-group {
+      margin-bottom: 20px;
+    }
+
+    .form-group label {
+      display: block;
+      color: var(--text);
+      margin-bottom: 8px;
+      font-weight: 500;
+    }
+
+    .form-group input {
+      width: 100%;
+      padding: 12px;
+      background: #0D0D0D;
+      border: 1px solid rgba(212, 175, 55, 0.2);
+      border-radius: 8px;
+      color: var(--text);
+      font-size: 14px;
+      transition: all 0.3s ease;
+    }
+
+    .form-group input:focus {
+      outline: none;
+      border-color: var(--gold);
+      box-shadow: 0 0 12px rgba(212, 175, 55, 0.3);
+      background: #1a1a1a;
+    }
+
+    .btn-login {
+      width: 100%;
+      padding: 12px;
+      background: linear-gradient(180deg, var(--gold), var(--gold-dark));
+      color: #121212;
+      border: none;
+      border-radius: 8px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      margin-top: 20px;
+    }
+
+    .btn-login:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 15px 40px rgba(212, 175, 55, 0.3);
+    }
+
+    .error {
+      color: #ff6b6b;
+      text-align: center;
+      margin-bottom: 15px;
+      font-size: 14px;
+    }
+
+    .admin-dashboard {
+      display: none;
+    }
+
+    .admin-header {
+      background: rgba(10, 10, 10, 0.95);
+      border-bottom: 1px solid rgba(212, 175, 55, 0.3);
+      padding: 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .admin-header h1 {
+      color: var(--gold);
+      margin: 0;
+      font-size: 24px;
+    }
+
+    .btn-logout {
+      padding: 8px 16px;
+      background: transparent;
+      border: 1px solid var(--gold);
+      color: var(--gold);
+      border-radius: 6px;
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+
+    .btn-logout:hover {
+      background: rgba(212, 175, 55, 0.1);
+    }
+
+    .admin-content {
+      padding: 30px;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .btn-add-property {
+      padding: 12px 24px;
+      background: linear-gradient(180deg, var(--gold), var(--gold-dark));
+      color: #121212;
+      border: none;
+      border-radius: 8px;
+      font-weight: 700;
+      cursor: pointer;
+      font-size: 14px;
+      transition: all 0.3s ease;
+      margin-bottom: 30px;
+    }
+
+    .btn-add-property:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 15px 40px rgba(212, 175, 55, 0.3);
+    }
+
+    .properties-list {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 20px;
+    }
+
+    .property-item {
+      background: rgba(14, 14, 14, 0.7);
+      border: 1px solid rgba(212, 175, 55, 0.2);
+      border-radius: 12px;
+      overflow: hidden;
+      transition: all 0.3s ease;
+    }
+
+    .property-item:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 15px 40px rgba(212, 175, 55, 0.2);
+    }
+
+    .property-image {
+      width: 100%;
+      height: 200px;
+      object-fit: cover;
+    }
+
+    .property-info {
+      padding: 16px;
+    }
+
+    .property-info h3 {
+      margin: 0 0 8px;
+      color: var(--accent);
+      font-size: 18px;
+    }
+
+    .property-info p {
+      margin: 4px 0;
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .property-actions {
+      display: flex;
+      gap: 8px;
+      margin-top: 12px;
+    }
+
+    .btn-edit, .btn-delete {
+      flex: 1;
+      padding: 8px;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+      font-weight: 600;
+      font-size: 12px;
+      transition: all 0.3s ease;
+    }
+
+    .btn-edit {
+      background: rgba(212, 175, 55, 0.2);
+      color: var(--gold);
+    }
+
+    .btn-edit:hover {
+      background: rgba(212, 175, 55, 0.3);
+    }
+
+    .btn-delete {
+      background: rgba(255, 107, 107, 0.2);
+      color: #ff6b6b;
+    }
+
+    .btn-delete:hover {
+      background: rgba(255, 107, 107, 0.3);
+    }
+
+    /* Modal */
+    .modal {
+      display: none;
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0, 0, 0, 0.8);
+      z-index: 1000;
+      align-items: center;
+      justify-content: center;
+      animation: fadeIn 0.3s ease;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+
+    .modal.active {
+      display: flex;
+    }
+
+    .modal-content {
+      background: rgba(14, 14, 14, 0.98);
+      border: 1px solid rgba(212, 175, 55, 0.3);
+      border-radius: 16px;
+      padding: 30px;
+      width: 90%;
+      max-width: 600px;
+      max-height: 90vh;
+      overflow-y: auto;
+      box-shadow: 0 30px 80px rgba(0, 0, 0, 0.7);
+      animation: slideInUp 0.3s ease;
+    }
+
+    @keyframes slideInUp {
+      from { transform: translateY(50px); opacity: 0; }
+      to { transform: translateY(0); opacity: 1; }
+    }
+
+    .modal-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 20px;
+      border-bottom: 1px solid rgba(212, 175, 55, 0.2);
+      padding-bottom: 15px;
+    }
+
+    .modal-header h2 {
+      color: var(--gold);
+      margin: 0;
+      font-size: 22px;
+    }
+
+    .btn-close {
+      background: none;
+      border: none;
+      color: var(--text);
+      font-size: 24px;
+      cursor: pointer;
+      transition: color 0.3s ease;
+    }
+
+    .btn-close:hover {
+      color: var(--gold);
+    }
+
+    .modal-form {
+      display: grid;
+      gap: 16px;
+    }
+
+    .modal-form .form-group {
+      margin-bottom: 0;
+    }
+
+    .modal-form input,
+    .modal-form textarea {
+      width: 100%;
+      padding: 10px;
+      background: #0D0D0D;
+      border: 1px solid rgba(212, 175, 55, 0.2);
+      border-radius: 8px;
+      color: var(--text);
+      font-family: inherit;
+      font-size: 13px;
+      transition: all 0.3s ease;
+    }
+
+    .modal-form input:focus,
+    .modal-form textarea:focus {
+      outline: none;
+      border-color: var(--gold);
+      box-shadow: 0 0 12px rgba(212, 175, 55, 0.3);
+    }
+
+    .file-input-wrapper {
+      position: relative;
+      overflow: hidden;
+    }
+
+    .file-input-wrapper input[type="file"] {
+      position: absolute;
+      opacity: 0;
+      width: 0;
+      height: 0;
+    }
+
+    .file-input-label {
+      display: block;
+      padding: 10px;
+      background: #0D0D0D;
+      border: 1px dashed rgba(212, 175, 55, 0.3);
+      border-radius: 8px;
+      text-align: center;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .file-input-label:hover {
+      border-color: var(--gold);
+      background: rgba(212, 175, 55, 0.05);
+    }
+
+    .modal-actions {
+      display: flex;
+      gap: 12px;
+      margin-top: 20px;
+    }
+
+    .btn-cancel, .btn-save {
+      flex: 1;
+      padding: 12px;
+      border: none;
+      border-radius: 8px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+
+    .btn-cancel {
+      background: transparent;
+      border: 1px solid var(--muted);
+      color: var(--muted);
+    }
+
+    .btn-cancel:hover {
+      border-color: var(--text);
+      color: var(--text);
+    }
+
+    .btn-save {
+      background: linear-gradient(180deg, var(--gold), var(--gold-dark));
+      color: #121212;
+      font-weight: 700;
+    }
+
+    .btn-save:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 30px rgba(212, 175, 55, 0.3);
+    }
+
+    .no-properties {
+      text-align: center;
+      padding: 60px 20px;
+      color: var(--muted);
+    }
+
+    .no-properties p {
+      font-size: 16px;
+      margin-bottom: 20px;
+    }
+  </style>
+</head>
+<body>
+  <div class="animated-bg"></div>
+
+  <!-- Login Form -->
+  <div id="loginContainer" class="login-container">
+    <div class="login-box">
+      <h1>RealHouses Admin</h1>
+      <div id="loginError" class="error"></div>
+      <form id="loginForm">
+        <div class="form-group">
+          <label for="username">Gebruikersnaam</label>
+          <input type="text" id="username" name="username" placeholder="admin" required>
+        </div>
+        <div class="form-group">
+          <label for="password">Wachtwoord</label>
+          <input type="password" id="password" name="password" placeholder="••••••••" required>
+        </div>
+        <button type="submit" class="btn-login">Inloggen</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Admin Dashboard -->
+  <div id="adminDashboard" class="admin-dashboard">
+    <div class="admin-header">
+      <h1>RealHouses Admin Panel</h1>
+      <button class="btn-logout" onclick="logout()">Uitloggen</button>
+    </div>
+
+    <div class="admin-content">
+      <button class="btn-add-property" onclick="openModal()">+ Voeg Villa toe</button>
+
+      <div id="propertiesList" class="properties-list"></div>
+      <div id="noProperties" class="no-properties" style="display: none;">
+        <p>Nog geen villa's toegevoegd</p>
+        <p style="font-size: 13px; color: #666;">Klik op "Voeg Villa toe" om te beginnen</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Add Property Modal -->
+  <div id="propertyModal" class="modal">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h2 id="modalTitle">Voeg Villa toe</h2>
+        <button class="btn-close" onclick="closeModal()">×</button>
+      </div>
+      <form id="propertyForm" class="modal-form">
+        <div class="form-group">
+          <label>Foto uploaden</label>
+          <div class="file-input-wrapper">
+            <input type="file" id="propertyImage" accept="image/*" required>
+            <label for="propertyImage" class="file-input-label">
+              📁 Klik om afbeelding te uploaden
+            </label>
+          </div>
+          <div id="imagePreview" style="margin-top: 12px; display: none;">
+            <img id="previewImg" style="width: 100%; border-radius: 8px; max-height: 200px; object-fit: cover;">
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="propertyTitle">Titel</label>
+          <input type="text" id="propertyTitle" placeholder="Moderne villa in..." required>
+        </div>
+
+        <div class="form-group">
+          <label for="propertyPrice">Prijs (€)</label>
+          <input type="number" id="propertyPrice" placeholder="1250000" required>
+        </div>
+
+        <div class="form-group">
+          <label for="propertyBadge">Badge</label>
+          <input type="text" id="propertyBadge" placeholder="Nieuw / Exclusief / Premium" value="Nieuw">
+        </div>
+
+        <div class="form-group">
+          <label for="propertyDesc">Beschrijving</label>
+          <textarea id="propertyDesc" rows="4" placeholder="Beschrijf de villa..." required></textarea>
+        </div>
+
+        <div class="modal-actions">
+          <button type="button" class="btn-cancel" onclick="closeModal()">Annuleren</button>
+          <button type="submit" class="btn-save">Toevoegen</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    // Admin credentials
+    const ADMIN_USER = 'admin';
+    const ADMIN_PASS = 'admin123';
+
+    // DOM elements
+    const loginContainer = document.getElementById('loginContainer');
+    const adminDashboard = document.getElementById('adminDashboard');
+    const loginForm = document.getElementById('loginForm');
+    const propertyForm = document.getElementById('propertyForm');
+    const propertyModal = document.getElementById('propertyModal');
+    const propertyImage = document.getElementById('propertyImage');
+    const imagePreview = document.getElementById('imagePreview');
+    const previewImg = document.getElementById('previewImg');
+    const propertiesList = document.getElementById('propertiesList');
+    const noProperties = document.getElementById('noProperties');
+    const loginError = document.getElementById('loginError');
+
+    // Image preview
+    propertyImage.addEventListener('change', (e) => {
+      const file = e.target.files[0];
+      if (file) {
+        const reader = new FileReader();
+        reader.onload = (event) => {
+          previewImg.src = event.target.result;
+          imagePreview.style.display = 'block';
+        };
+        reader.readAsDataURL(file);
+      }
+    });
+
+    // Login
+    loginForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const username = document.getElementById('username').value;
+      const password = document.getElementById('password').value;
+
+      if (username === ADMIN_USER && password === ADMIN_PASS) {
+        loginError.textContent = '';
+        localStorage.setItem('adminLoggedIn', 'true');
+        showDashboard();
+      } else {
+        loginError.textContent = 'Ongeldige gegevens. Probeer opnieuw.';
+      }
+    });
+
+    function logout() {
+      localStorage.removeItem('adminLoggedIn');
+      loginContainer.style.display = 'flex';
+      adminDashboard.style.display = 'none';
+      loginForm.reset();
+      loginError.textContent = '';
+    }
+
+    function showDashboard() {
+      loginContainer.style.display = 'none';
+      adminDashboard.style.display = 'block';
+      loadProperties();
+    }
+
+    function openModal() {
+      propertyModal.classList.add('active');
+      propertyForm.reset();
+      imagePreview.style.display = 'none';
+    }
+
+    function closeModal() {
+      propertyModal.classList.remove('active');
+      propertyForm.reset();
+      imagePreview.style.display = 'none';
+    }
+
+    // Save property
+    propertyForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const title = document.getElementById('propertyTitle').value;
+      const price = document.getElementById('propertyPrice').value;
+      const badge = document.getElementById('propertyBadge').value;
+      const desc = document.getElementById('propertyDesc').value;
+
+      const file = propertyImage.files[0];
+      if (!file) return;
+
+      const reader = new FileReader();
+      reader.onload = (event) => {
+        const property = {
+          id: Date.now(),
+          title,
+          price,
+          badge,
+          desc,
+          image: event.target.result
+        };
+
+        let properties = JSON.parse(localStorage.getItem('properties')) || [];
+        properties.push(property);
+        localStorage.setItem('properties', JSON.stringify(properties));
+
+        // Notify all tabs/windows of the change
+        window.dispatchEvent(new Event('storage'));
+
+        closeModal();
+        loadProperties();
+      };
+      reader.readAsDataURL(file);
+    });
+
+    function loadProperties() {
+      const properties = JSON.parse(localStorage.getItem('properties')) || [];
+      propertiesList.innerHTML = '';
+
+      if (properties.length === 0) {
+        noProperties.style.display = 'block';
+        return;
+      }
+
+      noProperties.style.display = 'none';
+
+      properties.forEach(prop => {
+        const div = document.createElement('div');
+        div.className = 'property-item';
+        div.innerHTML = `
+          <img src="${prop.image}" alt="${prop.title}" class="property-image">
+          <div class="property-info">
+            <h3>${prop.title}</h3>
+            <p><strong>€${parseInt(prop.price).toLocaleString('nl-NL')}</strong></p>
+            <p>${prop.desc}</p>
+            <div class="property-actions">
+              <button class="btn-edit" onclick="editProperty(${prop.id})">Bewerk</button>
+              <button class="btn-delete" onclick="deleteProperty(${prop.id})">Verwijder</button>
+            </div>
+          </div>
+        `;
+        propertiesList.appendChild(div);
+      });
+    }
+
+    function deleteProperty(id) {
+      if (confirm('Weet je zeker dat je deze villa wilt verwijderen?')) {
+        let properties = JSON.parse(localStorage.getItem('properties')) || [];
+        properties = properties.filter(p => p.id !== id);
+        localStorage.setItem('properties', JSON.stringify(properties));
+        loadProperties();
+      }
+    }
+
+    function editProperty(id) {
+      alert('Edit functie komt binnenkort beschikbaar');
+    }
+
+    // Check if already logged in
+    if (localStorage.getItem('adminLoggedIn') === 'true') {
+      showDashboard();
+    }
+
+    // Close modal on outside click
+    propertyModal.addEventListener('click', (e) => {
+      if (e.target === propertyModal) {
+        closeModal();
+      }
+    });
+  </script>
+</body>
+</html>

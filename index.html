@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=5, user-scalable=yes" />
+  <meta name="description" content="RealHouses — uw betrouwbare partner in luxe vastgoed. Koop, verkoop, taxaties en investeringsadvies." />
+  <meta name="theme-color" content="#0A0A0A" />
+  <meta name="color-scheme" content="light dark" />
+  <title>RealHouses | Luxe Vastgoed</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+  <!-- Animated background -->
+  <div class="animated-bg"></div>
+  
+  <header class="site-header">
+    <a href="#" class="brand">
+      <!-- Elegant goud logo (inline SVG) -->
+      <svg class="logo" width="36" height="36" viewBox="0 0 64 64" aria-hidden="true">
+        <defs>
+          <linearGradient id="goldGrad" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="#D4AF37"/>
+            <stop offset="100%" stop-color="#B38E2D"/>
+          </linearGradient>
+        </defs>
+        <path d="M8 36 L32 18 L56 36 L56 54 L40 54 L40 40 L24 40 L24 54 L8 54 Z" fill="url(#goldGrad)"/>
+        <path d="M22 30 L32 24 L42 30" fill="none" stroke="#D4AF37" stroke-width="2"/>
+      </svg>
+      <span class="brand-name">RealHouses</span>
+    </a>
+    <nav class="nav">
+      <a href="#home" class="nav-link">Home</a>
+      <a href="#about" class="nav-link">Over ons</a>
+      <a href="#properties" class="nav-link">Aanbod</a>
+      <a href="#services" class="nav-link">Diensten</a>
+      <a href="#contact" class="nav-link">Contact</a>
+      <a href="admin.html" class="nav-link" style="color: var(--gold); font-size: 12px;">Admin</a>
+      <button class="theme-toggle" title="Toggle dark/light mode" aria-label="Toggle theme"></button>
+    </nav>
+  </header>
+
+  <section id="home" class="hero">
+    <div class="hero-media">
+      <!-- Luxe woning achtergrond (vervang door eigen foto) -->
+       <img src="images/hero.jpg" alt="Luxe villa met moderne architectuur" />
+    </div>
+    <div class="hero-content">
+      <h1 class="headline">Uw betrouwbare partner in luxe vastgoed</h1>
+      <p class="subhead">Discretie, expertise en resultaten — in heel Nederland.</p>
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="#properties">Bekijk ons aanbod</a>
+        <a class="btn btn-outline" href="#contact">Plan een afspraak</a>
+      </div>
+    </div>
+    <div class="hero-overlay"></div>
+    <div class="hero-glow"></div>
+  </section>
+
+  <section id="about" class="section section-about">
+    <div class="container">
+      <div class="about-header">
+        <h2 class="section-title fade-in">Over ons</h2>
+        <div class="about-divider"></div>
+      </div>
+      <p class="about-intro fade-in">
+        RealHouses begeleidt aankoop, verkoop en investeringen in high-end vastgoed. 
+        Met lokale marktkennis en een netwerk van kopers en investeerders leveren we 
+        maximale waarde en een naadloze ervaring.
+      </p>
+      <ul class="highlights">
+        <li class="highlight-item fade-in">
+          <div class="highlight-icon">✓</div>
+          <div>
+            <strong>Discretie</strong> 
+            <p>Secuur traject voor veeleisende cliënten.</p>
+          </div>
+        </li>
+        <li class="highlight-item fade-in">
+          <div class="highlight-icon">✓</div>
+          <div>
+            <strong>Onderhandeling</strong> 
+            <p>Resultaatgericht, met data-gedreven waardering.</p>
+          </div>
+        </li>
+        <li class="highlight-item fade-in">
+          <div class="highlight-icon">✓</div>
+          <div>
+            <strong>Full-service</strong> 
+            <p>Styling, fotografie en juridische begeleiding.</p>
+          </div>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="properties" class="section section-dark">
+    <div class="container">
+      <div class="about-header">
+        <h2 class="section-title fade-in">Ons aanbod</h2>
+        <div class="about-divider"></div>
+      </div>
+
+      <div class="grid">
+        <!-- Property card 1 -->
+        <article class="card appear">
+          <div class="card-media">
+            <img src="images/Haag.jpg" alt="Moderne villa in Den Haag" />
+            <span class="badge">Nieuw</span>
+          </div>
+          <div class="card-body">
+            <h3>Moderne villa in Den Haag</h3>
+            <p class="price">Prijs: €1.250.000</p>
+            <p class="desc">Minimalistische architectuur, hoge plafonds, domotica en aangelegde tuin.</p>
+            <div class="card-actions">
+              <a class="btn btn-primary" href="#contact">Plan bezichtiging</a>
+              <a class="btn btn-text" href="#">Details</a>
+            </div>
+          </div>
+        </article>
+
+        <!-- Property card 2 -->
+        <article class="card appear" style="animation-delay: .12s;">
+          <div class="card-media">
+             <img src="images/Amsterdam.png" alt="Penthouse in Amsterdam" />
+            <span class="badge">Exclusief</span>
+          </div>
+          <div class="card-body">
+            <h3>Penthouse in Amsterdam</h3>
+            <p class="price">Prijs: €2.450.000</p>
+            <p class="desc">Panoramisch uitzicht, privé dakterras, premium afwerking en parkeerplaats.</p>
+            <div class="card-actions">
+              <a class="btn btn-primary" href="#contact">Plan bezichtiging</a>
+              <a class="btn btn-text" href="#">Details</a>
+            </div>
+          </div>
+        </article>
+
+        <!-- Property card 3 -->
+        <article class="card appear" style="animation-delay: .24s;">
+          <div class="card-media">
+            <img src="https://images.unsplash.com/photo-1560518883-ce09059eeffa?q=80&w=1600&auto=format&fit=crop" alt="Landhuis in Wassenaar" />
+            <span class="badge">Premium</span>
+          </div>
+          <div class="card-body">
+            <h3>Landhuis in Wassenaar</h3>
+            <p class="price">Prijs: €3.100.000</p>
+            <p class="desc">Klassieke grandeur, zwembad, gastenverblijf en parkachtige tuin.</p>
+            <div class="card-actions">
+              <a class="btn btn-primary" href="#contact">Plan bezichtiging</a>
+              <a class="btn btn-text" href="#">Details</a>
+            </div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="services" class="section section-services">
+    <div class="container">
+      <div class="about-header">
+        <h2 class="section-title fade-in">Diensten</h2>
+        <div class="about-divider"></div>
+      </div>
+      <div class="services">
+        <div class="service service-card fade-in" style="animation-delay: 0.1s;">
+          <div class="service-icon">🏠</div>
+          <h4>Verkoopbegeleiding</h4>
+          <p>Van waardering tot closing, inclusief styling en premium fotografie.</p>
+          <div class="service-underline"></div>
+        </div>
+        <div class="service service-card fade-in" style="animation-delay: 0.2s;">
+          <div class="service-icon">🔍</div>
+          <h4>Aankoopbegeleiding</h4>
+          <p>Zoekopdrachten, bezichtigingen en strategische onderhandeling.</p>
+          <div class="service-underline"></div>
+        </div>
+        <div class="service service-card fade-in" style="animation-delay: 0.3s;">
+          <div class="service-icon">📊</div>
+          <h4>Taxaties</h4>
+          <p>Transparante rapporten met marktdata en referenties.</p>
+          <div class="service-underline"></div>
+        </div>
+        <div class="service service-card fade-in" style="animation-delay: 0.4s;">
+          <div class="service-icon">💼</div>
+          <h4>Investeringsadvies</h4>
+          <p>ROI-analyse en portefeuille-optimalisatie voor beleggers.</p>
+          <div class="service-underline"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact" class="section section-dark section-contact">
+    <div class="container">
+      <div class="about-header">
+        <h2 class="section-title fade-in">Contact</h2>
+        <div class="about-divider"></div>
+      </div>
+      <div class="contact-wrapper">
+        <form class="contact-form fade-in" action="#" method="post">
+          <div class="form-row">
+            <div class="form-group">
+              <input type="text" name="name" placeholder="Naam" required />
+              <div class="input-line"></div>
+            </div>
+            <div class="form-group">
+              <input type="email" name="email" placeholder="E-mail" required />
+              <div class="input-line"></div>
+            </div>
+          </div>
+          <div class="form-group">
+            <textarea name="message" rows="5" placeholder="Uw bericht" required></textarea>
+            <div class="input-line"></div>
+          </div>
+          <button type="submit" class="btn btn-primary btn-submit">Verstuur</button>
+        </form>
+        <div class="contact-info fade-in" style="animation-delay: 0.15s;">
+          <div class="info-block">
+            <h4>Contactgegevens</h4>
+            <p><strong>E-mail:</strong> <a href="mailto:info@realhouses.nl">info@realhouses.nl</a></p>
+            <p><strong>Tel:</strong> <a href="tel:+31701234567">+31 70 123 4567</a></p>
+          </div>
+          <div class="info-block">
+            <h4>Vestiging</h4>
+            <p><strong>Adres:</strong> Alphen aan den Rijn, Zuid-Holland</p>
+            <p>Bereikbaar op werkdagen van 09:00 tot 17:00</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div>
+        <div class="brand brand-footer">
+          <svg class="logo" width="28" height="28" viewBox="0 0 64 64" aria-hidden="true">
+            <defs>
+              <linearGradient id="goldGrad2" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#D4AF37"/>
+                <stop offset="100%" stop-color="#B38E2D"/>
+              </linearGradient>
+            </defs>
+            <path d="M8 36 L32 18 L56 36 L56 54 L40 54 L40 40 L24 40 L24 54 L8 54 Z" fill="url(#goldGrad2)"/>
+          </svg>
+          <span class="brand-name">RealHouses</span>
+        </div>
+        <p class="fineprint">© 2025 RealHouses. Alle rechten voorbehouden.</p>
+      </div>
+      <div class="footer-links">
+        <a href="#privacy">Privacy</a>
+        <a href="#terms">Voorwaarden</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Animaties script -->
+  <script>
+    // Theme toggle
+    const themeToggle = document.querySelector('.theme-toggle');
+    const htmlElement = document.documentElement;
+    
+    // Load theme from localStorage
+    const savedTheme = localStorage.getItem('theme') || 'dark';
+    if (savedTheme === 'light') {
+      htmlElement.classList.add('light-mode');
+    }
+    
+    themeToggle.addEventListener('click', () => {
+      htmlElement.classList.toggle('light-mode');
+      const currentTheme = htmlElement.classList.contains('light-mode') ? 'light' : 'dark';
+      localStorage.setItem('theme', currentTheme);
+    });
+
+    // Scroll-triggered animations
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(e => {
+        if (e.isIntersecting) {
+          e.target.classList.add('in');
+        }
+      });
+    }, { threshold: 0.15 });
+    
+    document.querySelectorAll('.appear, .fade-in, .service-card').forEach(el => observer.observe(el));
+
+    // Mouse move spotlight effect
+    const hero = document.querySelector('.hero');
+    const glow = document.querySelector('.hero-glow');
+    if (hero && glow) {
+      hero.addEventListener('mousemove', (e) => {
+        const rect = hero.getBoundingClientRect();
+        const x = e.clientX - rect.left;
+        const y = e.clientY - rect.top;
+        glow.style.left = x + 'px';
+        glow.style.top = y + 'px';
+      });
+    }
+
+    // Parallax effect on scroll
+    window.addEventListener('scroll', () => {
+      const scrolled = window.pageYOffset;
+      const parallax = document.querySelector('.hero-media');
+      if (parallax) {
+        parallax.style.transform = 'translateY(' + scrolled * 0.5 + 'px)';
+      }
+    });
+
+    // Card hover glow effect
+    const cards = document.querySelectorAll('.card');
+    cards.forEach(card => {
+      card.addEventListener('mousemove', (e) => {
+        const rect = card.getBoundingClientRect();
+        const x = e.clientX - rect.left;
+        const y = e.clientY - rect.top;
+        card.style.setProperty('--mouse-x', x + 'px');
+        card.style.setProperty('--mouse-y', y + 'px');
+      });
+    });
+  </script>
+  <script src="admin-loader.js"></script>
+</body>
+</html>
